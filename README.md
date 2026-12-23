@@ -43,7 +43,7 @@ projet_abm_sante/
 | Établissements de santé (OpenStreetMap, export « Burkina Faso Healthsites ») | Humanitarian Data Exchange (HDX) | ODbL (OpenStreetMap) [À VÉRIFIER SUR LA PAGE HDX] |
 | Population sur hexagones de 400 m (« Burkina Faso: Population Density for 400m H3 Hexagons ») | Kontur, via HDX | [À COMPLÉTER SUR LA PAGE HDX] |
 
-Les données brutes ne sont pas toutes incluses dans ce dépôt [À ADAPTER SELON CE QUE TU ENVOIES] : les liens de téléchargement sont donnés ci-dessus. Les fichiers nettoyés (`data/clean/`) suffisent pour relancer le modèle.
+Les données brutes ne sont pas toutes incluses dans ce dépôt : les liens de téléchargement sont donnés ci-dessus. Les fichiers nettoyés (`data/clean/`) suffisent pour relancer le modèle.
 
 Principaux choix de nettoyage (détail dans le notebook 01 et dans l'ODD) : exclusion des pharmacies, des services internes d'un hôpital, des lieux non médicaux mal étiquetés et des entrées sans nom ; centre de chaque contour de bâtiment utilisé comme position ; fusion des doublons (même nom à moins de 50 m). Résultat : 105 centres dans le rectangle de Ouagadougou.
 
