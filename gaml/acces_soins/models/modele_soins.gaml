@@ -259,7 +259,12 @@ species patient {
     }
 
     aspect default {
-        draw circle(30) color: #black;
+        draw circle(50) color: #black;
+    }
+          aspect liaison {
+        if etat = "en_attente" {
+            draw line([zone_origine.location, centre_choisi.location]) color: rgb(200, 0, 60, 130);
+        }
     }
 }
 
@@ -280,11 +285,13 @@ experiment lancer type: gui {
         monitor "Attente moyenne (h)" value: attente_moyenne;
         monitor "Distance moyenne (km)" value: distance_moyenne_km;
         monitor "Bilan (doit être 0)" value: bilan_conservation;
+        monitor "Centres sans patient servi" value: length(centre where (each.nb_servis = 0));
 
         display carte type: 2d {
             species zone aspect: default;
-            species centre aspect: default;
+            species patient aspect: liaison;    
             species patient aspect: default;
+            species centre aspect: default;
         }
 
         display graphe type: 2d {
