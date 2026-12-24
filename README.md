@@ -40,8 +40,8 @@ projet_abm_sante/
 
 | Fichier | Source | Licence |
 |---|---|---|
-| Établissements de santé (OpenStreetMap, export « Burkina Faso Healthsites ») | Humanitarian Data Exchange (HDX) | ODbL (OpenStreetMap) [À VÉRIFIER SUR LA PAGE HDX] |
-| Population sur hexagones de 400 m (« Burkina Faso: Population Density for 400m H3 Hexagons ») | Kontur, via HDX | [À COMPLÉTER SUR LA PAGE HDX] |
+| Établissements de santé (OpenStreetMap, export « Burkina Faso Healthsites ») | Humanitarian Data Exchange (HDX) | ODbL (OpenStreetMap) 
+| Population sur hexagones de 400 m (« Burkina Faso: Population Density for 400m H3 Hexagons ») | Kontur, via HDX 
 
 Les données brutes ne sont pas toutes incluses dans ce dépôt : les liens de téléchargement sont donnés ci-dessus. Les fichiers nettoyés (`data/clean/`) suffisent pour relancer le modèle.
 
@@ -56,12 +56,14 @@ Principaux choix de nettoyage (détail dans le notebook 01 et dans l'ODD) : excl
    pip install -r requirements.txt
    ```
 2. **Préparation des données** : exécuter les notebooks `01_exploration_donnees.ipynb` puis `02_population.ipynb` (Restart puis Run All). Ils produisent les fichiers de `data/clean/`.
-3. **Modèle GAMA** (version [À COMPLÉTER]) : importer le dossier `gaml/acces_soins` dans GAMA. Vérifier que `includes/` contient `centres_ouaga.*` et `hexagones_ouaga.*`. Ouvrir `models/modele_soins.gaml`.
+3. **Modèle GAMA**  : importer le dossier `gaml/acces_soins` dans GAMA. Vérifier que `includes/` contient `centres_ouaga.*` et `hexagones_ouaga.*`. Ouvrir `models/modele_soins.gaml`.
    - Expérience `lancer` : simulation avec interface graphique (paramètres : facteur de demande, règle de choix, aménagement, utilisation cible).
    - Expériences en lot (écrivent des CSV dans `results/`) : `calibrage` (15 simulations), `scenarios` (80 simulations), `amenagements` (30 simulations).
 4. **Analyse** : copier les CSV de `results/` dans `data/results/` et exécuter `03_analyse_scenarios.ipynb`.
 
-Les fichiers de résultats n'ont pas d'en-tête. L'ordre des colonnes est donné dans le notebook 03 et dans l'action `sauvegarder_resultats` du modèle. Les résultats dépendent de la graine aléatoire (chaque lot utilise 10 réplicats avec des graines communes entre scénarios).
+Les fichiers de résultats n'ont pas d'en-tête. L'ordre des colonnes est donné dans le notebook 03 et dans l'action `sauvegarder_resultats` du modèle.
+Fichiers produits dans `results/` : `calibrage_resume.csv` (calibrage), `resume.csv` et `centres.csv` (expérience `scenarios`), `h3_resume.csv` et `h3_centres.csv` (expérience `amenagements`).
+ Les résultats dépendent de la graine aléatoire (chaque lot utilise 10 réplicats avec des graines communes entre scénarios).
 
 ## Scénarios et résultats principaux
 
@@ -77,4 +79,7 @@ Les scénarios comparent des niveaux de demande (×1, ×1,5, ×2, ×3 la demande
 | ×3 | B | 73,2 % | 26,8 % | 2,32 km |
 
 Principaux enseignements :
-- Même à la demande
+- Même à la demande de base, environ 10 % des patients ne sont pas pris en charge avec la règle A, alors que la demande ne représente que 25 % de la capacité totale : la saturation est locale.
+- La règle B (tenir compte des files) améliore la prise en charge à tous les niveaux de demande, mais allonge les trajets (+14 % à +36 %).
+- À capacité ajoutée égale (demande ×2, règle A), 5 nouveaux centres placés dans les zones les plus saturées servent 77,6 % des patients, contre 72,7 % pour une hausse uniforme de la capacité et 71,2 % sans aménagement.
+- Environ 10 % des centres n'ont servi aucun patient, quelle que soit la règle : la demande se concentre sur une partie des centres.
